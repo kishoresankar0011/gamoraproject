@@ -1,0 +1,71 @@
+.level-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.level-bar-compact {
+  gap: 0.5rem;
+}
+
+/* Badge pill */
+.level-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 100px;
+  border: 1px solid;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.level-badge-icon { font-size: 1rem; }
+.level-badge-name { letter-spacing: 0.3px; }
+
+/* Bar body */
+.level-bar-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.level-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.level-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.level-pts {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Track */
+.level-track {
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.level-fill {
+  height: 100%;
+  border-radius: 100px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.level-pct {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: right;
+}

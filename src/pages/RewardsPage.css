@@ -1,0 +1,523 @@
+/* ═══════════════════════════════════════════════════════════
+   DAILY SUMMARY BANNER
+   ═══════════════════════════════════════════════════════════ */
+.daily-summary-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(34,211,238,0.08));
+  border: 1px solid rgba(99,102,241,0.25);
+  border-radius: var(--radius-lg);
+  padding: 0.85rem 1.25rem;
+  margin-bottom: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.daily-summary-banner::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--primary), var(--secondary));
+  border-radius: 2px 0 0 2px;
+}
+
+.dsb-icon { font-size: 1.5rem; flex-shrink: 0; }
+
+.dsb-text {
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+.dsb-text strong { color: var(--primary-light); }
+
+.dsb-sub {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TABS
+   ═══════════════════════════════════════════════════════════ */
+.reward-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0.35rem;
+}
+
+.reward-tab {
+  flex: 1;
+  padding: 0.55rem 0;
+  background: none;
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: 'Inter', sans-serif;
+}
+
+.reward-tab:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+
+.reward-tab.active {
+  background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(34,211,238,0.1));
+  color: var(--primary-light);
+  border: 1px solid rgba(99,102,241,0.3);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   VOUCHER BALANCE BAR
+   ═══════════════════════════════════════════════════════════ */
+.voucher-balance-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  cursor: default;
+}
+
+.vbc-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.vbc-icon { font-size: 1.6rem; }
+
+.vbc-pts {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.vbc-pts span { font-size: 0.85rem; color: var(--text-secondary); font-family: 'Inter', sans-serif; font-weight: 500; }
+
+.vbc-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+.vbc-level {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.4rem 0.9rem;
+  border-radius: 100px;
+  border: 1px solid;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LEVEL MAP
+   ═══════════════════════════════════════════════════════════ */
+.level-map {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.level-map-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.02);
+  transition: all 0.3s ease;
+  position: relative;
+  cursor: default;
+}
+
+.level-map-step span:first-child { font-size: 1.4rem; }
+
+.lm-name { font-size: 0.75rem; font-weight: 700; }
+.lm-count { font-size: 0.65rem; color: var(--text-muted); }
+
+.lm-check {
+  position: absolute;
+  top: 0.4rem; right: 0.5rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+.level-map-unlocked { box-shadow: 0 0 16px rgba(0,0,0,0.1); }
+
+/* ═══════════════════════════════════════════════════════════
+   VOUCHER GRID
+   ═══════════════════════════════════════════════════════════ */
+.voucher-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.voucher-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  cursor: default;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.voucher-card:not(.voucher-locked):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+}
+
+.voucher-locked {
+  opacity: 0.55;
+  filter: grayscale(40%);
+}
+
+.voucher-redeemed {
+  border-color: rgba(52,211,153,0.35) !important;
+  background: rgba(52,211,153,0.04) !important;
+}
+
+.voucher-highlight {
+  border-color: rgba(99,102,241,0.3) !important;
+  background: linear-gradient(160deg, rgba(99,102,241,0.06), rgba(34,211,238,0.03)) !important;
+}
+
+.voucher-featured-tag {
+  font-size: 0.66rem;
+  font-weight: 700;
+  background: rgba(99,102,241,0.15);
+  border: 1px solid rgba(99,102,241,0.3);
+  color: var(--primary-light);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  width: fit-content;
+  margin-bottom: 0.15rem;
+}
+
+.voucher-lock-tag {
+  font-size: 0.66rem;
+  font-weight: 700;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  width: fit-content;
+  margin-bottom: 0.15rem;
+}
+
+.voucher-icon {
+  font-size: 2.2rem;
+  margin-bottom: 0.15rem;
+}
+.voucher-icon-locked { filter: grayscale(100%) brightness(0.6); }
+
+.voucher-name {
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.voucher-brand { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.voucher-desc { font-size: 0.75rem; color: var(--text-secondary); line-height: 1.5; flex: 1; }
+
+.voucher-level-chip {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 100px;
+  border: 1px solid;
+  width: fit-content;
+  margin-top: 0.15rem;
+}
+
+.voucher-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  margin-top: 0.25rem;
+}
+
+.voucher-cost { font-size: 0.82rem; font-weight: 700; color: var(--primary-light); }
+
+.voucher-redeemed-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--success);
+  background: rgba(52,211,153,0.1);
+  border: 1px solid rgba(52,211,153,0.25);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-sm);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   STORE TAB
+   ═══════════════════════════════════════════════════════════ */
+.reward-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.rewards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.reward-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  cursor: default;
+  transition: all 0.3s ease;
+  position: relative;
+}
+.reward-card:hover { transform: translateY(-2px); }
+
+.reward-owned { border-color: rgba(52,211,153,0.3); }
+
+.rarity-tag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  border: 1px solid;
+  width: fit-content;
+  margin-bottom: 0.2rem;
+}
+
+.reward-icon { font-size: 1.8rem; margin-bottom: 0.15rem; }
+.reward-name { font-size: 0.85rem; font-weight: 700; line-height: 1.3; }
+.reward-desc { font-size: 0.72rem; color: var(--text-secondary); line-height: 1.45; flex: 1; }
+
+.reward-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.reward-cost { font-size: 0.78rem; font-weight: 700; color: var(--warning); }
+
+.reward-owned-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--success);
+  background: rgba(52,211,153,0.1);
+  border: 1px solid rgba(52,211,153,0.25);
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-sm);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   REFERRALS TAB
+   ═══════════════════════════════════════════════════════════ */
+.referral-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Hero card */
+.referral-hero-card {
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  text-align: center;
+}
+
+.rh-blobs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.rh-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+  opacity: 0.25;
+}
+
+.rh-blob-1 {
+  width: 200px; height: 200px;
+  background: var(--primary);
+  top: -60px; left: -40px;
+}
+
+.rh-blob-2 {
+  width: 180px; height: 180px;
+  background: var(--secondary);
+  bottom: -60px; right: -40px;
+}
+
+.rh-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.rh-emoji { font-size: 2.5rem; animation: float 3s ease-in-out infinite; }
+
+.rh-content h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.rh-content p { font-size: 0.85rem; color: var(--text-secondary); max-width: 480px; line-height: 1.6; }
+.rh-content strong { color: var(--primary-light); }
+
+/* Stats row */
+.ref-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.ref-stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+  cursor: default;
+}
+
+.ref-stat-icon { font-size: 1.4rem; }
+.ref-stat-val { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; line-height: 1; }
+.ref-stat-lbl { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+
+/* Referral code */
+.ref-code-card { cursor: default; }
+
+.ref-code-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.ref-code-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(99,102,241,0.25);
+  border-radius: var(--radius-md);
+  padding: 0.65rem 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.ref-code-text {
+  font-family: 'Syne', monospace;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--primary-light);
+  flex: 1;
+}
+
+.ref-copy-btn {
+  background: rgba(99,102,241,0.15);
+  border: 1px solid rgba(99,102,241,0.3);
+  border-radius: var(--radius-sm);
+  color: var(--primary-light);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.4rem 0.85rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: 'Inter', sans-serif;
+  white-space: nowrap;
+}
+
+.ref-copy-btn:hover { background: rgba(99,102,241,0.3); }
+.ref-copy-btn.copied { background: rgba(52,211,153,0.15); border-color: rgba(52,211,153,0.35); color: var(--success); }
+
+.ref-code-note { font-size: 0.73rem; color: var(--text-muted); }
+
+/* How it works */
+.ref-steps-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.ref-step-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+  cursor: default;
+  position: relative;
+}
+
+.ref-step-num {
+  position: absolute;
+  top: 0.6rem; left: 0.6rem;
+  font-size: 0.6rem;
+  font-weight: 800;
+  background: rgba(99,102,241,0.2);
+  border: 1px solid rgba(99,102,241,0.3);
+  color: var(--primary-light);
+  width: 18px; height: 18px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+}
+
+.ref-step-icon { font-size: 1.8rem; margin-top: 0.3rem; }
+
+.ref-step-card h4 { font-size: 0.88rem; font-weight: 700; }
+.ref-step-card p { font-size: 0.75rem; color: var(--text-secondary); line-height: 1.5; }
+
+/* Simulate card */
+.ref-simulate-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(34,211,238,0.06));
+  border: 1px solid rgba(99,102,241,0.25);
+  cursor: default;
+}
+
+.ref-sim-left h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+.ref-sim-left p { font-size: 0.78rem; color: var(--text-secondary); }
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .voucher-grid   { grid-template-columns: repeat(2, 1fr); }
+  .rewards-grid   { grid-template-columns: repeat(3, 1fr); }
+  .ref-steps-row  { grid-template-columns: 1fr; }
+  .ref-stats-row  { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .voucher-grid  { grid-template-columns: 1fr; }
+  .rewards-grid  { grid-template-columns: repeat(2, 1fr); }
+  .ref-stats-row { grid-template-columns: 1fr; }
+  .level-map     { flex-direction: column; }
+  .ref-simulate-card { flex-direction: column; }
+}
